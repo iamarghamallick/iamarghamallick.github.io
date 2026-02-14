@@ -315,6 +315,24 @@ a {
     font-weight: 700;
     color: var(--primary-color);
     letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-logo:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-color);
 }
 
 .nav-menu {

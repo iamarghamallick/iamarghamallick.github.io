@@ -277,44 +277,90 @@ if (skillsSection) {
 // ===================================
 // Contact Form Handling
 // ===================================
-const contactForm = document.getElementById('contact-form');
+const scriptURL = 'https://script.google.com/macros/s/AKfycbz76MOBpIyjlYtwDP8KJk3YMqEs6VgIHI-LuUGTWyqtHGoXjzPHa1sQJ--CdnHrOUM/exec';
+const contactForm = document.forms['submit-to-google-sheet'];
 const formStatus = document.getElementById('form-status');
+const submitBtn = contactForm.querySelector('.btn-submit');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+try {
+    contactForm.addEventListener('submit', e => {
+        e.preventDefault();
 
-    // Get form data
-    const formData = new FormData(contactForm);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const message = formData.get('message');
+        // Disable button and show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <span>Sending...</span>
+            <i class="fas fa-spinner fa-spin"></i>
+        `;
 
-    // Basic validation
-    if (!name || !email || !message) {
-        showFormStatus('Please fill in all fields.', 'error');
-        return;
-    }
+        fetch(scriptURL, { method: 'POST', body: new FormData(contactForm) })
+            .then(response => {
+                // Success state
+                submitBtn.innerHTML = `
+                    <span>Message Sent!</span>
+                    <i class="fas fa-check-circle"></i>
+                `;
+                submitBtn.style.backgroundColor = "#28a745";
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-        showFormStatus('Please enter a valid email address.', 'error');
-        return;
-    }
+                // Show success message
+                // showFormStatus('Thank you for your message! I\'ll get back to you soon.', 'success');
 
-    // Simulate form submission (replace with actual submission logic)
-    showFormStatus('Sending message...', 'success');
+                // Reset form
+                contactForm.reset();
 
-    setTimeout(() => {
-        showFormStatus('Thank you for your message! I\'ll get back to you soon.', 'success');
-        contactForm.reset();
+                // Reset button after 5 seconds
+                setTimeout(() => {
+                    submitBtn.innerHTML = `
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    `;
+                    submitBtn.disabled = false;
+                    submitBtn.style.backgroundColor = "";
+                    formStatus.style.display = 'none';
+                }, 5000);
+            })
+            .catch(error => {
+                // Error state
+                console.error('Error!', error.message);
+                submitBtn.innerHTML = `
+                    <span>Failed to Send</span>
+                    <i class="fas fa-exclamation-circle"></i>
+                `;
+                submitBtn.style.backgroundColor = "#dc3545";
 
-        // Hide success message after 5 seconds
+                // Show error message
+                showFormStatus('Oops! Something went wrong. Please try again.', 'error');
+
+                // Reset button after 5 seconds
+                setTimeout(() => {
+                    submitBtn.innerHTML = `
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    `;
+                    submitBtn.disabled = false;
+                    submitBtn.style.backgroundColor = "";
+                }, 5000);
+            });
+    });
+} catch (error) {
+    console.error('Error!', error.message);
+    if (submitBtn) {
+        submitBtn.innerHTML = `
+            <span>Failed to Send</span>
+            <i class="fas fa-exclamation-circle"></i>
+        `;
+        submitBtn.style.backgroundColor = "#dc3545";
+
         setTimeout(() => {
-            formStatus.style.display = 'none';
+            submitBtn.innerHTML = `
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+            `;
+            submitBtn.disabled = false;
+            submitBtn.style.backgroundColor = "";
         }, 5000);
-    }, 1500);
-});
+    }
+}
 
 function showFormStatus(message, type) {
     formStatus.textContent = message;
