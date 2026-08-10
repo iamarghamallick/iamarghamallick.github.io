@@ -145,6 +145,13 @@ a {
     position: relative;
 }
 
+.resume .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
 .section-number {
     font-family: var(--font-display);
     font-size: 1rem;
@@ -171,6 +178,10 @@ a {
     width: 60px;
     height: 3px;
     background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.resume-pdf-btn {
+    margin-top: 0.25rem;
 }
 
 /* ===================================
@@ -1817,6 +1828,10 @@ a {
 
     .publication-footer {
         flex-direction: column;
+    }
+
+    .resume-pdf-btn {
+        width: auto;
     }
 
     .modal-content {

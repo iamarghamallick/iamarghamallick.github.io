@@ -129,11 +129,11 @@ scrollTopBtn.addEventListener('click', () => {
 // ===================================
 const typingText = document.getElementById('typing-text');
 const titles = [
-    'Google Cloud Arcade Facilitator',
-    'GDG On Campus Cloud Lead',
+    'Software Engineer',
     'Full Stack Developer',
-    'AI & ML Enthusiast',
-    'CSE Undergraduate \'26'
+    'Java & Spring Boot Developer',
+    'Cloud & AI/ML Enthusiast',
+    'CSE Graduate \'26'
 ];
 
 let titleIndex = 0;
@@ -566,7 +566,7 @@ window.addEventListener('scroll', optimizedScrollHandler);
 // Console Easter Egg
 // ===================================
 console.log('%c👨‍💻 Argha Mallick', 'font-size: 24px; font-weight: bold; color: #2c5f7f;');
-console.log('%cFull Stack Developer | Cloud Enthusiast | AI & ML Explorer', 'font-size: 14px; color: #8b6f47;');
+console.log('%cSoftware Engineer | Full Stack Development | Cloud | AI & ML', 'font-size: 14px; color: #8b6f47;');
 console.log('%cInterested in collaborating? Reach out at contact.arghamallick@gmail.com', 'font-size: 12px; color: #6b6b6b;');
 console.log('%c\nPortfolio built with HTML, CSS, and JavaScript', 'font-size: 10px; font-style: italic;');
 
