@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -42,6 +42,7 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat/chat.css">
 </head>
 
 <body>
@@ -1111,8 +1112,69 @@
         </div>
     </footer>
 
+    <!-- Portfolio assistant. Set data-endpoint to the deployed Worker's /api/ask URL. -->
+    <button type="button" id="chat-launcher" aria-label="Ask Argha" aria-haspopup="dialog"
+        aria-controls="portfolio-chat" hidden>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3H7a5 5 0 0 0-5 5v6a5 5 0 0 0 4 4.9V22l5-3h5a5 5 0 0 0 5-5v-3M7 10h5m-5 4h9" />
+            <path d="M18 1q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z" fill="currentColor" stroke-width="1" />
+        </svg>
+        <span>Ask Argha</span>
+    </button>
+    <dialog id="portfolio-chat" aria-labelledby="chat-title"
+        data-endpoint="https://ask-argha.arghamallick.workers.dev/api/ask">
+        <header class="chat-header">
+            <img src="images/profile-photo.png" alt="" width="44" height="44">
+            <div>
+                <h2 id="chat-title">Ask Argha</h2>
+                <span id="chat-mode">Portfolio assistant</span>
+            </div>
+            <button type="button" id="chat-reset" aria-label="Start a new chat" title="Start a new chat" disabled>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+                </svg>
+            </button>
+            <button type="button" id="chat-close" aria-label="Close chat" title="Close chat">
+                <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M6 18 18 6" />
+                </svg>
+            </button>
+        </header>
+        <div class="chat-scroll">
+            <div class="chat-bubble">
+                Hi! I’m Argha’s portfolio assistant. I’ll answer on his behalf using his résumé and projects.
+            </div>
+            <div id="chat-suggestions" role="group" aria-label="Suggested questions">
+                <button type="button">What did you build at Cognizant?</button>
+                <button type="button">Which AI projects have you built?</button>
+                <button type="button">What’s your tech stack?</button>
+                <button type="button">How can I get in touch?</button>
+            </div>
+            <div id="chat-log" role="log" aria-label="Conversation" aria-relevant="additions"></div>
+            <div id="chat-status" role="status"></div>
+        </div>
+        <form id="chat-form">
+            <div class="chat-input">
+                <input id="chat-question" aria-label="Ask a question about Argha" placeholder="Ask about my work…"
+                    maxlength="600" autocomplete="off" enterkeyhint="send" required>
+                <button type="submit" aria-label="Send question" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20V4M5 11l7-7 7 7" />
+                    </svg>
+                </button>
+            </div>
+            <small id="chat-note">Using saved answers on this device.</small>
+        </form>
+    </dialog>
+
     <!-- JavaScript -->
     <script src="script.js"></script>
+    <script src="chat/profile.js"></script>
+    <script src="chat/chat.js"></script>
 </body>
 
 </html>
