@@ -110,8 +110,11 @@
     }
 
     if (endpoint) {
-        document.getElementById('chat-mode').textContent = 'AI portfolio assistant';
-        document.getElementById('chat-note').textContent = 'Cloudflare AI processes questions. Avoid private details.';
+        // Optional labels must not block the launcher when the live API is configured.
+        const mode = document.getElementById('chat-mode');
+        const note = document.getElementById('chat-note');
+        if (mode) mode.textContent = 'AI portfolio assistant';
+        if (note) note.textContent = 'Cloudflare AI processes questions. Avoid private details.';
     }
     launcher.hidden = false;
     launcher.addEventListener('click', () => {
