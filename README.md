@@ -12,10 +12,10 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 
 - Hero section with quick links to contact, projects, and social profiles
 - About section with a short bio and personal details
-- Skills section with technical skills and language cards
-- Resume timeline for education, experience, leadership, and certifications
+- Skills grouped by discipline, plus spoken languages
+- Professional timeline with expandable education, leadership, and certification details
 - Research and publication highlight with citation modal
-- Featured projects gallery with project cards and image previews
+- Filterable gallery with 11 projects, GitHub repositories, live demos, and the paper
 - Contact section with direct email and social links
 - Dark mode toggle and scroll-to-top button
 - Resume PDF button linked to the latest version of my CV
@@ -26,8 +26,7 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 - HTML5
 - CSS3
 - JavaScript
-- Font Awesome icons
-- Google Fonts
+- Inline SVG icons and locally hosted DM Sans
 - GitHub Pages for hosting
 
 ## Project Structure
@@ -37,7 +36,10 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 ├── index.html
 ├── styles.css
 ├── script.js
-├── chat/       # Chat UI and public résumé and portfolio facts
+├── fonts/      # DM Sans and its Open Font License
+├── robots.txt
+├── sitemap.xml
+├── chat/       # Chat UI and public resume and portfolio facts
 ├── worker/     # Cloudflare Worker, configuration, and tests
 ├── README.md
 └── images/
@@ -46,7 +48,7 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 
 ## Run Locally
 
-You do not need any build tools or dependencies. Open `index.html` directly in a browser, or use a local server for the best experience.
+You do not need any build tools or dependencies. Open `index.html` directly in a browser, or use a local server for the best experience. Local previews use saved chat answers and skip the public visit counter. The contact form still sends real submissions.
 
 Example with VS Code Live Server:
 
@@ -91,17 +93,15 @@ The production API accepts browser requests from `https://iamarghamallick.github
 
 ### Update and test
 
-Edit the public facts and local keyword patterns in [chat/profile.js](chat/profile.js) whenever the résumé or portfolio changes. The PDF is linked for visitors and is never fetched during chat. Keep private details out of this file. Publish the updated site and rerun the Worker deploy command so both use the same facts.
+Edit the public facts and local keyword patterns in [chat/profile.js](chat/profile.js) whenever the resume or portfolio changes. The PDF is linked for visitors and is never fetched during chat. Keep private details out of this file. Publish the updated site and rerun the Worker deploy command so both use the same facts.
 
 Run `node --test worker/chat.test.mjs` for offline tests with simulated AI replies. For local AI testing, sign in to Cloudflare and run `npx wrangler@4 dev --config worker/wrangler.jsonc`. Serve the portfolio with Live Server and temporarily use `http://127.0.0.1:8787/api/ask` as the endpoint, adjusting the port if needed. Local AI requests use your Cloudflare account. Restore the production endpoint before publishing.
 
-## Screenshots
+## Search and sharing
 
-![Portfolio preview 1](https://cdn.jsdelivr.net/gh/iamarghamallick/iamarghamallick.github.io@main/images/sss/1.png)
+Keep the title, description and profile JSON-LD in `index.html` consistent with the visible content. If the domain changes, also update the canonical and sharing URLs, Worker origin, visitor counter hostname, sitemap and robots file. Each project is in the initial HTML. JavaScript adds the filters.
 
-![Portfolio preview 2](https://cdn.jsdelivr.net/gh/iamarghamallick/iamarghamallick.github.io@main/images/sss/2.png)
-
-![Portfolio preview 3](https://cdn.jsdelivr.net/gh/iamarghamallick/iamarghamallick.github.io@main/images/sss/3.png)
+![Social preview of Argha Mallick's portfolio](images/social-preview.png)
 
 ## Contact
 

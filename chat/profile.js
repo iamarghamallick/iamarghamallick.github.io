@@ -3,7 +3,7 @@ const chatProfile = {
     resume: {
         source: 'pdf',
         match: /\b(resume|cv|curriculum vitae|pdf)\b/,
-        text: "You can view my résumé as a PDF. It covers my education, internships, projects, research, and leadership."
+        text: "You can view my resume as a PDF. It covers my education, internships, projects, research, and leadership."
     },
     github: {
         source: 'github',
@@ -172,7 +172,7 @@ function portfolioAnswer(question) {
     const topic = Object.keys(chatProfile).find(key => chatProfile[key].match.test(query));
     if (topic) return { answer: chatProfile[topic].text, topics: [topic] };
     return {
-        answer: "I couldn’t find that in my résumé or portfolio. You can ask me about a project or contact me directly.",
+        answer: "I couldn’t find that in my resume or portfolio. You can ask me about a project or contact me directly.",
         topics: ['contact']
     };
 }

@@ -33,7 +33,7 @@ async function answerQuestion(ai, question, previousTopics) {
     }
     if (!topics.length) {
         return {
-            answer: "I can only answer from my résumé and portfolio. For other details, please contact me directly.",
+            answer: "I can only answer from my resume and portfolio. For other details, please contact me directly.",
             topics: ['contact']
         };
     }

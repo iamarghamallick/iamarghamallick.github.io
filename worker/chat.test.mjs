@@ -25,13 +25,13 @@ test('the portfolio points to the Worker question route and allows the live orig
     assert.equal(endpoint, 'https://ask-argha.arghamallick.workers.dev/api/ask');
 });
 
-test('local answers cover suggested questions, résumé details, projects and unknowns', () => {
+test('local answers cover suggested questions, resume details, projects and unknowns', () => {
     for (const [question, expected] of [
         ['What did you build at Cognizant?', /cab booking/],
         ['Which AI projects have you built?', /RAG/],
         ['What’s your tech stack?', /Spring Boot/],
         ['How can I get in touch?', /contact.arghamallick@gmail.com/],
-        ['Where is your résumé?', /PDF/],
+        ['Where is your resume?', /PDF/],
         ['What is your CGPA?', /8\.80/],
         ['Tell me about WeDrive', /MongoDB/],
         ['What did you do at Sabudh?', /Pinecone/],

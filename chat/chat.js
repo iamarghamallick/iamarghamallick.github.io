@@ -9,18 +9,20 @@
     const scrollArea = dialog.querySelector('.chat-scroll');
     const log = document.getElementById('chat-log');
     const status = document.getElementById('chat-status');
-    const endpoint = dialog.dataset.endpoint.trim();
+    const configured = dialog.dataset.endpoint.trim();
+    const isPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+    const endpoint = isPreview && configured.includes('.workers.dev/') ? '' : configured;
     let previousTopics = [];
     let pending;
 
     // Only site-owned links can appear as sources, even for AI-generated answers.
     const sources = {
-        pdf: ['Résumé PDF', document.querySelector('.resume-pdf-btn').href],
+        pdf: ['resume PDF', document.querySelector('.resume-pdf-btn').href],
         github: ['GitHub', document.querySelector('.hero-social [aria-label="GitHub"]').href],
         linkedin: ['LinkedIn', document.querySelector('.hero-social [aria-label="LinkedIn"]').href],
         about: ['About me', '#about'],
         skills: ['Skills', '#skills'],
-        resume: ['Résumé', '#resume'],
+        resume: ['resume', '#resume'],
         projects: ['Projects', '#projects'],
         publications: ['Publication', '#publications'],
         contact: ['Contact', '#contact']
