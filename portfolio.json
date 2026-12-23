@@ -1,0 +1,269 @@
+{
+  "name": "Argha Mallick",
+  "role": "Software Engineer",
+  "specialty": "Full-Stack Developer",
+  "location": {
+    "city": "Kolkata",
+    "region": "West Bengal",
+    "country": "India"
+  },
+  "birthday": "2 December",
+  "availability": "Available for freelance work",
+  "email": "contact.arghamallick@gmail.com",
+  "github": "iamarghamallick",
+  "linkedin": "iamarghamallick",
+  "resume": "https://drive.google.com/file/d/1pWm95a2Dob-lYilSncYWb7jL5mkEiac-/view",
+  "intro": "I build full-stack apps with Java, Spring Boot and Angular. My AI work focuses on document search and computer vision.",
+  "bio": [
+    "I’m Argha, a full-stack developer who likes working on both sides of an API.",
+    "At Cognizant, I connected a cab booking interface to Java microservices. At Sabudh Foundation, I worked on a different kind of search problem, finding the most relevant documents for a question.",
+    "Outside my internships, I’ve helped students learn Google Cloud as an Arcade Facilitator. I’m currently exploring system design, algorithms and machine learning."
+  ],
+  "projectsCompleted": 15,
+  "certificationsEarned": 8,
+  "facilitator": {
+    "terms": 3,
+    "role": "Google Cloud Arcade Facilitator",
+    "period": "2024–2026"
+  },
+  "skills": [
+    {
+      "name": "Backend",
+      "topic": "web",
+      "icon": "server",
+      "items": ["Java", "Spring Boot", "REST APIs", "JWT", "Node.js", "Flask", "microservices"]
+    },
+    {
+      "name": "Frontend",
+      "topic": "web",
+      "icon": "code",
+      "items": ["Angular", "React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "progressive web apps"]
+    },
+    {
+      "name": "AI & data",
+      "topic": "ai",
+      "icon": "network",
+      "items": ["Python", "machine learning", "RAG", "LangChain", "LangGraph", "TensorFlow", "OpenCV"]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "icon": "cloud",
+      "items": ["Google Cloud", "Oracle Cloud", "Docker", "Git", "GitHub", "CI/CD"]
+    },
+    {
+      "name": "Databases",
+      "icon": "layers",
+      "items": ["SQL", "MySQL", "JDBC", "MongoDB", "Pinecone"]
+    },
+    {
+      "name": "Computer science",
+      "icon": "doc",
+      "items": ["C++", "data structures", "algorithms", "object-oriented programming", "system design"]
+    }
+  ],
+  "languages": {
+    "Bengali": "Native",
+    "English": "Full professional",
+    "Hindi": "Professional working"
+  },
+  "experience": [
+    {
+      "id": "cognizant",
+      "company": "Cognizant",
+      "role": "Programmer Analyst Trainee",
+      "period": "March – May 2026",
+      "summary": "I built REST APIs for a cab booking system and connected Spring Boot microservices to the Angular booking flow."
+    },
+    {
+      "id": "ardent",
+      "company": "Ardent Computech Pvt Ltd",
+      "role": "Full Stack Java Developer Intern",
+      "period": "August – December 2025",
+      "summary": "I developed Pet Paradise using Java, Servlets, JSP, JDBC and MySQL. The application runs on Apache Tomcat and uses role-based access for store management.",
+      "detail": "I used the MVC architecture."
+    },
+    {
+      "id": "sabudh",
+      "company": "Sabudh Foundation",
+      "role": "AI Research Intern",
+      "period": "July – December 2025",
+      "summary": "I built a multi-agent document search system using LangGraph and LangChain. It retrieves documents from Pinecone and re-ranks the results for relevance.",
+      "detail": "This was a retrieval-augmented generation (RAG) system."
+    },
+    {
+      "id": "edunet",
+      "company": "Edunet Foundation & AICTE",
+      "role": "AI & ML Intern",
+      "period": "June – July 2025",
+      "summary": "I practiced machine learning algorithms and frameworks through the IBM SkillsBuild program."
+    }
+  ],
+  "education": {
+    "degree": "B.Tech",
+    "field": "Computer Science and Engineering",
+    "college": "B. P. Poddar Institute of Management and Technology",
+    "university": "Maulana Abul Kalam Azad University of Technology, West Bengal",
+    "start": 2022,
+    "graduation": 2026,
+    "cgpa": "8.80",
+    "schools": ["Higher Secondary, Science with Computer Science · Barrackpore Government High School · 2018–2020", "Secondary · Khardah Shibnath High School · 2012–2018"]
+  },
+  "leadership": ["Core Web Developer, TechStorm 2.25 · 2025", "Cloud Lead, GDG On Campus BPPIMT · 2024–2025", "Web Development Core Team, GDG BPPIMT · 2023–2024"],
+  "certifications": [
+    "Oracle Cloud Infrastructure 2025 Certified Architect Associate",
+    "Programming in C++",
+    "Web Development with HTML, CSS, JavaScript Essentials",
+    "Front-end Development with React",
+    "Cloud Lead Certificate of Recognition"
+  ],
+  "publication": {
+    "project": "publication",
+    "title": "Deep Learning-Based Automated Violence Detection and Identification System for Video Surveillance Applications",
+    "year": 2025,
+    "venue": "IEEE Conference Proceedings",
+    "doi": "10.1109/ICRCICN68210.2025.11364799",
+    "summary": "My co-authors and I developed a computer vision system that analyzes surveillance video in real time to identify violent activity."
+  },
+  "projects": [
+    {
+      "id": "arcade",
+      "name": "Arcade Points Calculator",
+      "group": "full",
+      "featured": true,
+      "description": "Track Google Cloud Arcade badges, points and progress toward prize tiers in one dashboard.",
+      "tags": ["Next.js", "TypeScript", "Node.js"],
+      "additionalTools": ["React", "Tailwind CSS", "REST APIs", "Vercel"],
+      "detail": "It tracks game badges and skill badges in real time.",
+      "repo": "arcade-points-calculator-jsdelivr",
+      "demo": "https://arcadepoints.vercel.app/",
+      "cover": "ink",
+      "image": "arcade-points-calculator",
+      "alt": "Arcade points dashboard with badges and milestone tiers"
+    },
+    {
+      "id": "drive",
+      "name": "WeDrive",
+      "group": "full",
+      "featured": true,
+      "description": "A car rental platform for booking vehicles, managing payments and tracking a fleet.",
+      "tags": ["Next.js", "MongoDB", "Tailwind CSS"],
+      "additionalTools": ["Node.js"],
+      "detail": "Customers can make reservations and the admin dashboard supports tracking and analytics.",
+      "repo": "car-rental-software",
+      "demo": "https://we-drive.netlify.app/",
+      "cover": "peach",
+      "image": "wedrive-crs",
+      "alt": "WeDrive car rental homepage"
+    },
+    {
+      "id": "medicare",
+      "name": "MediCare",
+      "group": "ai",
+      "featured": true,
+      "description": "An AI project that combines symptom data with a machine learning model and a language model.",
+      "tags": ["Python", "Flask", "XGBoost", "React"],
+      "additionalTools": ["LLM APIs"],
+      "detail": "It uses symptoms and medical history to help predict diseases.",
+      "repo": "MediCare",
+      "demo": "https://medicare-2025.netlify.app/",
+      "cover": "aqua",
+      "image": "medicare",
+      "alt": "MediCare symptom checker homepage"
+    },
+    {
+      "id": "pets",
+      "name": "Pet Paradise",
+      "group": "full",
+      "description": "A pet store management system with inventory tracking, customer records and role-based access.",
+      "tags": ["Java", "JSP", "JDBC", "MySQL"],
+      "additionalTools": ["Servlets", "Apache Tomcat"],
+      "repo": "pet-paradise",
+      "cover": "peach",
+      "icon": "paw"
+    },
+    {
+      "id": "publication",
+      "name": "Video Anomaly Detection",
+      "group": "ai",
+      "description": "A computer vision project that identifies violent activity in video streams. The work led to an IEEE conference paper.",
+      "tags": ["Python", "TensorFlow", "OpenCV"],
+      "repo": "live_anomoly_detection_cctv",
+      "cover": "ink",
+      "icon": "focus"
+    },
+    {
+      "id": "weather",
+      "name": "HelloWeather",
+      "group": "web",
+      "description": "Search by city for current conditions, hourly forecasts and a seven-day outlook.",
+      "tags": ["Next.js", "WeatherAPI", "PWA"],
+      "additionalTools": ["WeatherAPI.com"],
+      "repo": "HelloWeather-next-app",
+      "demo": "https://helloweather.vercel.app/",
+      "cover": "sky",
+      "image": "helloweather",
+      "alt": "City forecast in the HelloWeather web app"
+    },
+    {
+      "id": "techstorm",
+      "name": "TechStorm 2025",
+      "group": "full",
+      "description": "An event management platform for the BPPIMT technical festival, covering registration, scheduling and live updates.",
+      "tags": ["Next.js", "Node.js", "Apps Script"],
+      "repo": "techstorm-2025",
+      "cover": "lavender",
+      "image": "techstorm-2025",
+      "alt": "TechStorm festival website"
+    },
+    {
+      "id": "gdsc",
+      "name": "Google DSC BPPIMT",
+      "group": "web",
+      "description": "The official student club website for event announcements, member registration and learning resources.",
+      "tags": ["HTML", "JavaScript", "Bootstrap"],
+      "additionalTools": ["Google Apps Script"],
+      "repo": "GDSC-WEBSITE",
+      "demo": "https://google-dsc-bppimt.netlify.app/",
+      "cover": "sky",
+      "image": "gdsc-bppimt",
+      "alt": "BPPIMT Google Developer Student Club homepage"
+    },
+    {
+      "id": "calories",
+      "name": "Calories Burnt Predictor",
+      "group": "ai",
+      "description": "A machine learning app that estimates calories burned from the type, intensity and duration of exercise.",
+      "tags": ["Python", "Flask", "Streamlit"],
+      "repo": "Calories-Burnt-Prediction-ML",
+      "cover": "aqua",
+      "image": "calories-burnt",
+      "alt": "Activity input form for the calorie estimate"
+    },
+    {
+      "id": "blog",
+      "name": "HelloArgha Blog",
+      "group": "web",
+      "description": "A personal technology blog with statically generated articles, comments and social sharing.",
+      "tags": ["Next.js", "Tailwind CSS", "PWA"],
+      "additionalTools": ["static site generation"],
+      "repo": "argha-tech-next-blog",
+      "demo": "https://arghatech.vercel.app/",
+      "cover": "peach",
+      "image": "hello-argha-blog",
+      "alt": "HelloArgha technology blog"
+    },
+    {
+      "id": "news",
+      "name": "News Bits",
+      "group": "ai",
+      "description": "A news reader that aggregates articles from multiple sources and summarizes stories using natural language processing.",
+      "tags": ["Python", "NLP", "Flask"],
+      "additionalTools": ["Beautiful Soup"],
+      "detail": "It creates a personalized feed.",
+      "repo": "News-Summarization-System",
+      "cover": "lavender",
+      "image": "news-bits",
+      "alt": "News Bits headlines and summaries"
+    }
+  ]
+}

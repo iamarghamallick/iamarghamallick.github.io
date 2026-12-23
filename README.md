@@ -15,7 +15,7 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 - Skills grouped by discipline, plus spoken languages
 - Professional timeline with expandable education, leadership, and certification details
 - Research and publication highlight with citation modal
-- Filterable gallery with 11 projects, GitHub repositories, live demos, and the paper
+- Filterable project gallery with GitHub repositories, live demos, and the paper
 - Contact section with direct email and social links
 - Dark mode toggle and scroll-to-top button
 - Resume PDF button linked to the latest version of my CV
@@ -33,13 +33,16 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 
 ```text
 .
-├── index.html
+├── portfolio.json         # Shared public content
+├── _template/index.html   # Page layout
+├── build.mjs              # Static HTML generator
+├── index.html             # Generated page, committed for GitHub Pages
 ├── styles.css
 ├── script.js
 ├── fonts/      # DM Sans and its Open Font License
 ├── robots.txt
 ├── sitemap.xml
-├── chat/       # Chat UI and public resume and portfolio facts
+├── chat/       # Chat UI and answer matching
 ├── worker/     # Cloudflare Worker, configuration, and tests
 ├── README.md
 └── images/
@@ -48,7 +51,7 @@ The site is a single-page static portfolio built with HTML, CSS, and vanilla Jav
 
 ## Run Locally
 
-You do not need any build tools or dependencies. Open `index.html` directly in a browser, or use a local server for the best experience. Local previews use saved chat answers and skip the public visit counter. The contact form still sends real submissions.
+Open the checked-in `index.html` directly or use a local server. Viewing the site needs no build or dependencies. Local previews use saved chat answers and skip the public visit counter. The contact form still sends real submissions.
 
 Example with VS Code Live Server:
 
@@ -56,9 +59,26 @@ Example with VS Code Live Server:
 2. Open the folder in VS Code.
 3. Right-click `index.html` and choose Open with Live Server.
 
+## Updating the portfolio
+
+Edit [portfolio.json](portfolio.json) once for the portfolio, saved replies and Cloudflare AI context. The file is public, including the optional project details used by chat. Keep credentials and private information out of it. If you update your resume, copy any changed public facts into this file. The site links to the PDF without reading it during chat.
+
+- Keep experience entries in reverse chronological order. The first one provides the featured employer question.
+- Give each new project and role a unique, stable lowercase `id` using letters, numbers and underscores. Chat uses these IDs to link follow-up questions to the right topic. Projects use the groups `full`, `ai` and `web`. The number of gallery cards is calculated separately from the total number of completed projects.
+- Use [the HTML template](_template/index.html) for layout changes. Edits made directly to `index.html` are overwritten on the next build.
+
+From the repository root, use Node.js to regenerate the page and check the saved answers, Worker and page together. No package installation is needed for these commands.
+
+```sh
+node build.mjs
+node --test worker/chat.test.mjs
+```
+
+The build creates static HTML, search metadata and an embedded copy of the public data for offline chat. Run `node build.mjs --check` to check for stale output without writing files.
+
 ## Deployment
 
-This portfolio is hosted with GitHub Pages. To update the live site, push changes to the repository and let GitHub Pages rebuild the site automatically.
+Commit the generated `index.html` with your source changes and push to GitHub Pages as usual. After changing the data or chat logic, also [redeploy the Worker](#redeploy-the-chat-api) from the same checkout. The Worker bundles the JSON when deployed and never accepts profile data from visitors. GitHub Pages and Cloudflare deploy independently.
 
 ## Ask Argha
 
@@ -75,7 +95,7 @@ Keep the website on GitHub Pages. Deploy only the chat API to a Cloudflare accou
    npx wrangler@4 deploy --config worker/wrangler.jsonc
    ```
 
-2. If the Worker address changes, update `data-endpoint` on the `portfolio-chat` dialog in `index.html`. Append `/api/ask` to the address Wrangler prints. The Worker root does not handle questions.
+2. If the Worker address changes, update `data-endpoint` on the `portfolio-chat` dialog in `_template/index.html` and run `node build.mjs`. Append `/api/ask` to the address Wrangler prints. The Worker root does not handle questions.
 
    ```html
    data-endpoint="https://ask-argha.arghamallick.workers.dev/api/ask"
@@ -87,23 +107,19 @@ The production API accepts browser requests from `https://iamarghamallick.github
 
 ### How answers work
 
-- `POST /api/ask` accepts a question of up to 600 characters and up to three topic IDs from the last answer. The Worker sends these with the small, curated profile to the model. The app keeps the transcript in page memory and clears it on reset or reload.
+- `POST /api/ask` accepts a question of up to 600 characters and up to three topic IDs from the last answer. The Worker can answer direct questions from the profile. For other questions it passes the question and topic IDs to the model with the public facts. The app keeps the transcript in page memory and clears it on reset or reload.
 - The model is instructed to answer in my voice, use only the supplied facts, and defer unsupported questions. AI can make mistakes. The site renders plain text and builds links from known sources. It never turns model text into HTML.
 - The public endpoint applies a [rate limit](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) of 10 questions per minute per IP per Cloudflare location. Origin checks and rate limits cannot guarantee a spending cap. Monitor [Workers AI usage and pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/), especially on a paid plan.
 
-### Update and test
+### Testing the Worker locally
 
-Edit the public facts in [chat/profile.js](chat/profile.js) when the resume or portfolio changes. The Worker gets a copy of this file at deployment. It does not read the website or PDF at request time. Keep private details out of this file.
+[chat/profile.js](chat/profile.js) converts public data into topic summaries, direct answers and local search terms. The Worker and browser use this same code. The tests include simulated model replies and check that a profile edit reaches the HTML, offline assistant and model context.
 
-- Use `text` for a topic’s summary and `match` for offline keyword matching. Optional `direct` entries handle specific, standalone questions without inference. The Worker includes their text in the model’s context for broader questions.
-- Run `node --test worker/chat.test.mjs` to check the profile against the About facts, counts and Skills grid. Review changes to other sections manually.
-- Redeploy the Worker and publish the site to update both copies. A GitHub Pages push alone only updates the browser copy.
-
-Run `node --test worker/chat.test.mjs` for offline tests with simulated AI replies. For local AI testing, sign in to Cloudflare and run `npx wrangler@4 dev --config worker/wrangler.jsonc`. Serve the portfolio with Live Server and temporarily use `http://127.0.0.1:8787/api/ask` as the endpoint, adjusting the port if needed. Local AI requests use your Cloudflare account. Restore the production endpoint before publishing.
+For a live AI test, sign in to Cloudflare and run `npx wrangler@4 dev --config worker/wrangler.jsonc`. Serve the portfolio with Live Server and temporarily use `http://127.0.0.1:8787/api/ask` as the endpoint, adjusting the port if needed. Local AI requests use your Cloudflare account. Restore the production endpoint before publishing.
 
 ## Search and sharing
 
-Keep the title, description and profile JSON-LD in `index.html` consistent with the visible content. If the domain changes, also update the canonical and sharing URLs, Worker origin, visitor counter hostname, sitemap and robots file. Each project is in the initial HTML. JavaScript adds the filters.
+The title, description and profile JSON-LD are generated from the public data. If the domain changes, also update the canonical and sharing URLs, Worker origin, visitor counter hostname, sitemap and robots file. Each project is in the initial HTML. JavaScript adds the filters.
 
 ![Social preview of Argha Mallick's portfolio](images/social-preview.png)
 
