@@ -72,7 +72,7 @@ const chatProfile = {
     },
     publication: {
         source: 'publications',
-        match: /\b(papers?|publish\w*|publications?|research|ieee|doi|violence|video|surveillance|anomaly|computer vision)\b/,
+        match: /\b(papers?|publish\w*|publications?|research|ieee|doi|violence|video|surveillance|anomaly|computer vision|tensorflow|opencv)\b/,
         text: "I co-authored a 2025 IEEE conference paper, “Deep Learning-Based Automated Violence Detection and Identification System for Video Surveillance Applications.” My video anomaly detection project used Python, TensorFlow, and OpenCV to identify violent activity in surveillance footage. The DOI is 10.1109/ICRCICN68210.2025.11364799."
     },
     techstorm: {
@@ -132,18 +132,13 @@ const chatProfile = {
     },
     interests: {
         source: 'about',
-        match: /\b(interests?|currently learning|learning now|working on now|system design|dsa|algorithms?)\b/,
-        text: "I’m strengthening my skills in data structures and algorithms, backend engineering, system design, and cloud technologies. I’m also exploring AI and machine learning."
+        match: /\b(interests?|currently learning|learning now|working on now|system design|dsa|data structures?|algorithms?|object[- ]oriented programming|oop)\b/,
+        text: "My computer science skills include data structures, algorithms, object-oriented programming, and system design. I’m also exploring AI and machine learning."
     },
     ai: {
         source: 'projects',
         match: /\b(ai|ml|machine learning|deep learning|llms?|data science)\b/,
         text: "I built a multi-agent RAG system for document retrieval at Sabudh Foundation and MediCare for disease prediction. I also worked on video anomaly detection for surveillance and a machine learning app that estimates calories burned."
-    },
-    projects: {
-        source: 'projects',
-        match: /\b(projects?|built|build|portfolio|apps?|developed|created)\b/,
-        text: "My portfolio lists 15 completed projects. Highlights include WeDrive for car rentals, Pet Paradise for pet store management, the Arcade Points Calculator for Google Cloud participants, and MediCare for disease prediction."
     },
     experience: {
         source: 'resume',
@@ -152,22 +147,48 @@ const chatProfile = {
     },
     web: {
         source: 'skills',
-        match: /\b(pwa|jwt|jdbc|css|tailwind|rest|web development|docker)\b/,
-        text: "My web development skills include progressive web apps, Tailwind CSS, REST APIs, JWT authentication, and database access with JDBC. I also use Docker."
+        match: /\b(pwas?|progressive web apps?|jwt|jdbc|css|tailwind|rest|web development|docker|microservices?)\b/,
+        text: "My web development skills include progressive web apps, Tailwind CSS, REST APIs, microservices, JWT authentication, and database access with JDBC. I also use Docker."
+    },
+    projects: {
+        source: 'projects',
+        match: /\b(projects?|built|build|portfolio|apps?|developed|created)\b/,
+        text: "My portfolio lists 15 completed projects. Highlights include WeDrive for car rentals, Pet Paradise for pet store management, the Arcade Points Calculator for Google Cloud participants, and MediCare for disease prediction."
     },
     skills: {
-        source: 'pdf',
-        match: /\b(skills?|stack|technolog\w*|tools?|languages?|programming|frameworks?|java|python|javascript|sql|databases?|spring|angular|react|next\.?js|full[- ]?stack|apis?|backend|frontend|cloud|devops)\b|c\+\+/,
-        text: "I work with Java, Spring Boot, Angular, React, Next.js, Node.js, Python, and Flask. My programming languages also include C++, JavaScript, and SQL. I use MySQL, MongoDB, Pinecone, Google Cloud, Oracle Cloud, Git, and CI/CD."
+        source: 'skills',
+        match: /\b(skills?|stack|technolog\w*|tools?|languages?|programming|frameworks?|java|python|javascript|typescript|sql|mysql|mongodb|databases?|spring|angular|react|next\.?js|node\.?js|flask|full[- ]?stack|apis?|backend|frontend|cloud|devops|git|ci[ /-]?cd)\b|c\+\+/,
+        text: "I work with Java, Spring Boot, Angular, React, Next.js, Node.js, Python, and Flask. My programming languages also include C++, JavaScript, TypeScript, and SQL. I use MySQL, MongoDB, Pinecone, Google Cloud, Oracle Cloud, Git, and CI/CD."
     },
     about: {
         source: 'about',
+        // Match only standalone questions. Compound questions still go to the model.
+        direct: [
+            {
+                match: /^(?:(?:(?:when|what)(?: is|'s)|what day is|tell me|can you tell me)?\s*(?:(?:your|his|argha(?: mallick)?'s) )?(?:birth ?day|b-?day|birth ?date|date of birth|dob)|when (?:were you|was (?:argha(?: mallick)?|he)) born)$/,
+                text: "My birthday is on 2 December."
+            },
+            {
+                match: /^(?:how old (?:are you|is (?:argha(?: mallick)?|he))|(?:what|which) year (?:were you|was (?:argha(?: mallick)?|he)) born|what(?: is|'s) (?:your|his|argha(?: mallick)?'s) (?:age|birth year|year of birth))$/,
+                text: "I haven’t shared my birth year or age in my portfolio."
+            }
+        ],
         match: /\b(who (are you|is argha|is he)|about (yourself|argha|you|him)|introduce|background|bio|your name|what do you do|what does argha do)\b|^(hi|hello|hey|argha)( there| argha| mallick)?[!.?]*$/,
         text: "I’m Argha Mallick, a software engineer and Computer Science and Engineering graduate based in Kolkata, India. I build full-stack applications and I’m interested in backend engineering, cloud computing, system design, and AI."
     }
 };
 
+function directAnswer(question) {
+    const query = question.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ').replace(/[?!. ]+$/, '');
+    for (const [id, topic] of Object.entries(chatProfile)) {
+        const fact = topic.direct?.find(item => item.match.test(query));
+        if (fact) return { answer: fact.text, topics: [id] };
+    }
+}
+
 function portfolioAnswer(question) {
+    const direct = directAnswer(question);
+    if (direct) return direct;
     const query = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const topic = Object.keys(chatProfile).find(key => chatProfile[key].match.test(query));
     if (topic) return { answer: chatProfile[topic].text, topics: [topic] };
@@ -178,4 +199,4 @@ function portfolioAnswer(question) {
 }
 
 // Classic script for file:// previews, CommonJS for Wrangler and Node tests.
-if (typeof module !== 'undefined') module.exports = { chatProfile, portfolioAnswer };
+if (typeof module !== 'undefined') module.exports = { chatProfile, directAnswer, portfolioAnswer };

@@ -30,6 +30,7 @@ test('local answers cover suggested questions, resume details, projects and unkn
         ['What did you build at Cognizant?', /cab booking/],
         ['Which AI projects have you built?', /RAG/],
         ['What’s your tech stack?', /Spring Boot/],
+        ['Do you know TypeScript?', /TypeScript/],
         ['How can I get in touch?', /contact.arghamallick@gmail.com/],
         ['Where is your resume?', /PDF/],
         ['What is your CGPA?', /8\.80/],
@@ -37,6 +38,77 @@ test('local answers cover suggested questions, resume details, projects and unkn
         ['What did you do at Sabudh?', /Pinecone/],
         ['What is your salary?', /couldn’t find/]
     ]) assert.match(profile.portfolioAnswer(question).answer, expected);
+});
+
+test('every About fact and count has a matching saved answer', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const about = html.match(/<section\b[^>]*id="about"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const fields = [...about.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([^<]+)<\/dd>/g)];
+    const questions = {
+        'Based in': 'Where are you based?',
+        Degree: 'What degree did you earn?',
+        Birthday: 'When is your birthday?',
+        'Projects completed': 'How many projects have you completed?',
+        Certifications: 'How many certifications do you have?',
+        'Arcade Facilitator': 'How often were you an Arcade Facilitator?'
+    };
+    assert.deepEqual(fields.map(([, label]) => label).sort(), Object.keys(questions).sort());
+    const normalize = text => text.toLowerCase()
+        .replace('computer science and engineering', 'cse')
+        .replace('eight', '8').replace('three times', '3×');
+    for (const [, label, value] of fields) {
+        const { answer } = profile.portfolioAnswer(questions[label]);
+        for (const part of value.split(', ')) {
+            assert.ok(normalize(answer).includes(normalize(part)), label + ' is out of sync with About');
+        }
+    }
+});
+
+test('each technology in the Skills grid can be found by name', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const skills = html.match(/<div class="skill-grid">([\s\S]*?)<div class="languages">/)[1];
+    const rows = [...skills.matchAll(/<p>([^<]+)<\/p>/g)];
+    assert.ok(rows.length);
+    for (const [, row] of rows) {
+        for (const skill of row.replace(/\s+/g, ' ').split(', ')) {
+            const { answer } = profile.portfolioAnswer('Do you know ' + skill + '?');
+            assert.ok(answer.toLowerCase().includes(skill.toLowerCase()), 'Missing skill: ' + skill);
+        }
+    }
+});
+
+test('birthday questions use the public date and About link with or without AI', async () => {
+    const expected = { answer: 'My birthday is on 2 December.', topics: ['about'] };
+    assert.equal(profile.chatProfile.about.source, 'about');
+    for (const question of ['When is your birthday?', 'Birthday?', 'What’s your DOB?',
+        'When were you born?', 'When is Argha Mallick’s birthday?', 'What is your date of birth?']) {
+        assert.deepEqual(profile.portfolioAnswer(question), expected);
+        // No AI binding. A direct answer must not require inference.
+        const response = await ask({ question });
+        assert.equal(response.status, 200);
+        assert.deepEqual(await response.json(), expected);
+    }
+    for (const question of ['How old are you?', 'What year were you born?']) {
+        const response = await ask({ question, previousTopics: ['about'] });
+        const { answer } = await response.json();
+        assert.match(answer, /haven’t shared/);
+        assert.doesNotMatch(answer, /\d/);
+    }
+    assert.equal(profile.directAnswer('When is my birthday?'), undefined);
+    assert.equal(profile.directAnswer('When is your birthday party?'), undefined);
+});
+
+test('compound questions reach AI with the birthday fact', async () => {
+    const question = 'When is your birthday and where are you based?';
+    const reply = { answer: 'My birthday is on 2 December. I live in Kolkata.', topics: ['about', 'location'] };
+    let prompt;
+    const AI = { run: async (_, input) => {
+        prompt = input.messages[0].content;
+        return { response: reply };
+    } };
+    const response = await ask({ question }, { AI });
+    assert.match(prompt, /My birthday is on 2 December/);
+    assert.deepEqual(await response.json(), reply);
 });
 
 test('preflight permits the portfolio and blocks other production origins', async () => {

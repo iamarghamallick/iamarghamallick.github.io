@@ -17,12 +17,12 @@
 
     // Only site-owned links can appear as sources, even for AI-generated answers.
     const sources = {
-        pdf: ['resume PDF', document.querySelector('.resume-pdf-btn').href],
+        pdf: ['Resume PDF', document.querySelector('.resume-pdf-btn').href],
         github: ['GitHub', document.querySelector('.hero-social [aria-label="GitHub"]').href],
         linkedin: ['LinkedIn', document.querySelector('.hero-social [aria-label="LinkedIn"]').href],
         about: ['About me', '#about'],
         skills: ['Skills', '#skills'],
-        resume: ['resume', '#resume'],
+        resume: ['Resume', '#resume'],
         projects: ['Projects', '#projects'],
         publications: ['Publication', '#publications'],
         contact: ['Contact', '#contact']
@@ -80,12 +80,12 @@
         suggestions.hidden = true;
         reset.disabled = false;
         input.value = '';
-        status.textContent = endpoint ? 'Looking through my portfolio…' : '';
+        let reply = directAnswer(question);
+        status.textContent = endpoint && !reply ? 'Looking through my portfolio…' : '';
         appendMessage(question);
         updateSend();
 
-        let reply;
-        if (endpoint) {
+        if (endpoint && !reply) {
             const controller = new AbortController();
             pending = controller;
             const timer = setTimeout(() => controller.abort(), 15000);

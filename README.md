@@ -62,7 +62,7 @@ This portfolio is hosted with GitHub Pages. To update the live site, push change
 
 ## Ask Argha
 
-Select **Ask Argha** on [the live portfolio](https://iamarghamallick.github.io) to ask about my background, projects, and experience. The chat uses the Cloudflare Worker at `https://ask-argha.arghamallick.workers.dev/api/ask`. If AI is unavailable, times out, or reaches its limit, the widget matches common questions to saved answers on the visitor’s device.
+Select **Ask Argha** on [the live portfolio](https://iamarghamallick.github.io) to ask about my background, projects, and experience. For simple questions such as “When is your birthday?” the widget answers directly from the public profile. Other questions go to the Cloudflare Worker at `https://ask-argha.arghamallick.workers.dev/api/ask`. If AI is unavailable, times out, or reaches its limit, the widget matches common questions to saved answers on the visitor’s device.
 
 ### Redeploy the chat API
 
@@ -93,7 +93,11 @@ The production API accepts browser requests from `https://iamarghamallick.github
 
 ### Update and test
 
-Edit the public facts and local keyword patterns in [chat/profile.js](chat/profile.js) whenever the resume or portfolio changes. The PDF is linked for visitors and is never fetched during chat. Keep private details out of this file. Publish the updated site and rerun the Worker deploy command so both use the same facts.
+Edit the public facts in [chat/profile.js](chat/profile.js) when the resume or portfolio changes. The Worker gets a copy of this file at deployment. It does not read the website or PDF at request time. Keep private details out of this file.
+
+- Use `text` for a topic’s summary and `match` for offline keyword matching. Optional `direct` entries handle specific, standalone questions without inference. The Worker includes their text in the model’s context for broader questions.
+- Run `node --test worker/chat.test.mjs` to check the profile against the About facts, counts and Skills grid. Review changes to other sections manually.
+- Redeploy the Worker and publish the site to update both copies. A GitHub Pages push alone only updates the browser copy.
 
 Run `node --test worker/chat.test.mjs` for offline tests with simulated AI replies. For local AI testing, sign in to Cloudflare and run `npx wrangler@4 dev --config worker/wrangler.jsonc`. Serve the portfolio with Live Server and temporarily use `http://127.0.0.1:8787/api/ask` as the endpoint, adjusting the port if needed. Local AI requests use your Cloudflare account. Restore the production endpoint before publishing.
 
